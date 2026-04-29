@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build AI Chat Bot</title>
+
+    <!-- Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <button id="chatbot-toggler">
+        <span class="material-symbols-rounded">mode_comment</span>
+        <span class="material-symbols-rounded">close</span>
+    </button>
+
+
+    <div class="chatbot-popup">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="header-info">
+                <svg class="chatbot-logo" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em"
+                    viewBox="0 0 20 20">
+                    <g fill="currentColor">
+                        <path d="M2 5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 3v-3H4a2 2 0 0 1-2-2z" />
+                        <path
+                            d="M15 7v2a4 4 0 0 1-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                    </g>
+                </svg>
+                <h2 class="logo-text">ChatBot</h2>
+            </div>
+            <button id="close-chatbot" class="material-symbols-rounded">
+                keyboard_arrow_down
+            </button>
+        </div>
+
+        <!-- Chat Body -->
+        <div class="chat-body">
+
+            <div class="message bot-message">
+                <svg class="bot-avatar" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em" viewBox="0 0 20 20">
+                    <g fill="currentColor">
+                        <path d="M2 5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 3v-3H4a2 2 0 0 1-2-2z" />
+                        <path
+                            d="M15 7v2a4 4 0 0 1-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                    </g>
+                </svg>
+                <div class="message-text">
+                    Hello! How can I assist you today?
+                </div>
+            </div>
+
+            <!-- <div class="message user-message">
+                <div class="message-text">
+                    Hi! Can you tell me a joke?
+                </div>
+            </div> -->
+
+            <div class="message bot-message thinking">
+                <svg class="bot-avatar" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em" viewBox="0 0 20 20">
+                    <g fill="currentColor">
+                        <path d="M2 5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 3v-3H4a2 2 0 0 1-2-2z" />
+                        <path
+                            d="M15 7v2a4 4 0 0 1-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                    </g>
+                </svg>
+                <div class="message-text">
+                    <div class="thinking-indicator">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- End chat-body -->
+
+        <!-- Chat Footer (MOVED OUTSIDE chat-body) -->
+        <div class="chat-footer">
+            <form action="#" class="chat-form">
+                <textarea placeholder="Message..." class="message-input" required></textarea>
+                <div class="chat-controls">
+                    <button type="button" id="emoji-picker" class="material-symbols-rounded">
+                        sentiment_satisfied
+                    </button>
+                    <div class="file-upload-wrapper">
+                        <input type="file" accept="images/*" id="file-input" hidden>
+                        <img src="#">
+                        <button type="button" id="file-upload" class="material-symbols-rounded">
+                            attach_file
+                        </button>
+                        <button type="button" id="file-cancel" class="material-symbols-rounded">
+                            close
+                        </button>
+                    </div>
+                    <button type="submit" id="send-message" class="material-symbols-rounded">
+                        arrow_upward
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div> <!-- End chatbot-popup -->
+
+
+    <!-- Lining Emoji mart script for emoji picker -->
+    <!-- Took the below code from https://github.com/missive/emoji-mart browser is the side heading -->
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+
+    <!-- JS File (ALWAYS before closing body) -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
